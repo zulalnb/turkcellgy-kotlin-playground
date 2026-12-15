@@ -12,6 +12,38 @@ Aritmetik operatörler, sayısal değerler üzerinde matematiksel işlemler ger�
 | `/` | Bölme (Division) | Bir sayıyı diğerine böler. |
 | `%` | Mod (Modulus) | Bölme işleminden kalan değeri verir. |
 
+## Operator Overloading (Operatör Aşırı Yükleme)
+
+Kotlin'de operatörler, belirli işlemleri gerçekleştirmek için farklı veri tiplerine göre tanımlanmıştır. Bu sayede aynı operatör farklı veri tipleri üzerinde farklı davranışlar gösterebilir.
+
+Bu mekanizmaya **Operator Overloading (Operatör Aşırı Yükleme)** denir.
+
+Kotlin'in standart kütüphanesinde sayısal veri tipleri için farklı operatör davranışları tanımlanmıştır. Bu nedenle farklı sayısal tipler aritmetik işlemlerde birlikte kullanılabilir.
+
+```kotlin
+val number: Int = 5
+val decimal: Double = 2.5
+
+val result = number + decimal
+
+println(result) // 7.5 (Double)
+```
+
+Aynı durum `Float` için de geçerlidir:
+
+```kotlin
+val number: Int = 5
+val decimal: Float = 2.5f
+
+val result = number + decimal
+
+println(result) // 7.5 (Float)
+```
+
+Bu davranış toplama, çıkarma, çarpma ve bölme işlemlerinde de geçerlidir. İşlemde `Double` varsa sonuç `Double`, `Float` varsa sonuç `Float` olur. Her iki operand da `Int` ise sonuç `Int` olur.
+
+**Not:** Bu durum, sayısal veri tiplerinin her durumda otomatik olarak birbirine dönüştürüldüğü anlamına gelmez. Örneğin bir `Int` değeri doğrudan `Double` tipindeki bir değişkene atanamaz.
+
 ## Operatörlerin Kullanımı
 
 ### Toplama (+)
