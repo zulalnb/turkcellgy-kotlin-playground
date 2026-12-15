@@ -44,6 +44,22 @@ println("Next year, I will be ${age + 1}.") // Next year, I will be 29.
 
 String interpolation, `+` operatörüyle birleştirmeye kıyasla daha okunabilir metinler oluşturmamızı sağlar.
 
+## Çok Satırlı String (Multiline String)
+
+Kotlin'de birden fazla satırdan oluşan metinleri tanımlamak için üç çift tırnak (`"""`) kullanılır. Bu yapı sayesinde metinleri satır satır yazabiliriz.
+
+```kotlin
+val message = """
+    Merhaba!
+    Kotlin öğrenmeye
+    devam ediyorum.
+""".trimIndent()
+
+println(message)
+```
+
+`trimIndent()` fonksiyonu, metnin satır başlarındaki ortak girintiyi temizleyerek daha düzenli bir çıktı elde edilmesini sağlar.
+
 ## Gerçek Hayatta Kullanım Alanları
 
 - **Kullanıcı bilgileri:** Ad, soyad, e-posta ve kullanıcı adı gibi metinleri saklamak.
