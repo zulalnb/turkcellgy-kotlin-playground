@@ -40,7 +40,7 @@ val result = number + decimal
 println(result) // 7.5 (Float)
 ```
 
-Bu davranış toplama, çıkarma, çarpma ve bölme işlemlerinde de geçerlidir. İşlemde `Double` varsa sonuç `Double`, `Float` varsa sonuç `Float` olur. Her iki operand da `Int` ise sonuç `Int` olur.
+Bu davranış toplama, çıkarma, çarpma, bölme ve kalan (`%`) işlemlerinde de geçerlidir. İşlemde `Double` varsa sonuç `Double`, `Float` varsa sonuç `Float` olur. Her iki operand da `Int` ise sonuç `Int` olur.
 
 **Not:** Bu durum, sayısal veri tiplerinin her durumda otomatik olarak birbirine dönüştürüldüğü anlamına gelmez. Örneğin bir `Int` değeri doğrudan `Double` tipindeki bir değişkene atanamaz.
 
