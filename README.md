@@ -100,6 +100,7 @@ Derslerdeki konu anlatımları kendi çalışma notlarıma dönüştürülürken
 - Örneklerde daha anlamlı ve gerçek hayatla ilişkilendirilebilen senaryolar tercih edildi.
 - Bazı konularda ek açıklamalar ve alternatif kullanım örnekleri eklendi.
 - İlgili konular birbirleriyle bağlantılı olacak şekilde gruplandırıldı.
+- Eğitim kapsamında yer alan alıştırmalar, ilgili konularla ilişkilendirilerek ayrı klasörlerde düzenlendi.
 
 Dokümantasyonun amacı, Kotlin öğrenme sürecinde başvurulabilecek düzenli bir kaynak oluşturmak ve öğrenilen konuları örneklerle pekiştirmektir.
 
