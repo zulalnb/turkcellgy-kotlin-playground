@@ -11,10 +11,10 @@ Bazen bir işlemde kullandığımız sayısal değerlerin mevcut tipinden farkl�
 Örneğin iki tam sayıyı böldüğümüzde ondalıklı bir sonuç elde etmek istiyorsak, işlem öncesinde değerlerden birini `Double` veya `Float` tipine dönüştürebiliriz.
 
 ```kotlin
-var totalPrice = 125
-var productCount = 4
+val totalPrice = 125
+val productCount = 4
 
-var averagePrice = totalPrice.toDouble() / productCount
+val averagePrice = totalPrice.toDouble() / productCount
 
 println(averagePrice) // 31.25
 ```
@@ -25,6 +25,20 @@ Bu örnekte:
 - `toDouble()` fonksiyonu değeri `Double` tipine dönüştürür.
 - Bölme işlemi ondalıklı sonuç üretebilir.
 - `totalPrice` değişkeninin kendi veri tipi değişmez. Dönüştürülmüş değer yalnızca işlem sırasında kullanılır.
+
+## Değerleri String Tipine Dönüştürme
+
+Sayısal değerleri veya diğer veri tiplerindeki değerleri String tipine dönüştürmek için `toString()` fonksiyonu kullanılır.
+
+```kotlin
+val age = 29
+val ageText = age.toString()
+
+println(ageText) // 29
+println(ageText is String) // true
+```
+
+Bu örnekte `age` değişkenindeki `Int` değeri `toString()` ile String tipine dönüştürülür.
 
 ## String Değerleri Sayısal Tiplere Dönüştürme
 
@@ -41,20 +55,28 @@ println(width + 100) // 1180
 
 Bu örnekte `"1080"` metni `Int` tipine dönüştürülerek sayısal işlemlerde kullanılabilir hale getirilmiştir.
 
-**Dikkat:** String değerin geçerli bir sayısal ifade olması gerekir. Örneğin `"hello"` gibi sayısal olmayan bir metni `toInt()` ile dönüştürmeye çalışmak hata oluşturur.
+**Dikkat:** String değerin hedef sayısal tipe uygun bir ifade olması gerekir. Örneğin `"hello"` gibi sayısal olmayan bir metni `toInt()` ile dönüştürmeye çalışmak `NumberFormatException` hatasına neden olur.
+
+```kotlin
+val input = "hello"
+val number = input.toInt() // NumberFormatException
+```
+
+Geçersiz bir dönüşüm sonucunda hata oluşabileceği için kullanıcı girdileri gibi güvenilir olmayan veriler dönüştürülürken dikkatli olunmalıdır.
 
 ## Sık Kullanılan Dönüşüm Fonksiyonları
 
 Kotlin'de sayısal tipler arasında dönüşüm yapmak için aşağıdaki fonksiyonlar kullanılabilir:
 
-| Fonksiyon | Dönüştürülen Tip |
-|---|---|
-| `toByte()` | Byte |
-| `toShort()` | Short |
-| `toInt()` | Int |
-| `toLong()` | Long |
-| `toFloat()` | Float |
-| `toDouble()` | Double |
+| Fonksiyon    | Dönüştürülen Tip |
+| ------------ | ---------------- |
+| `toByte()`   | Byte             |
+| `toShort()`  | Short            |
+| `toInt()`    | Int              |
+| `toLong()`   | Long             |
+| `toFloat()`  | Float            |
+| `toDouble()` | Double           |
+| `toString()` | String           |
 
 Bu fonksiyonlar sayesinde bir değeri ihtiyaç duyduğumuz veri tipine dönüştürebiliriz.
 
@@ -64,3 +86,4 @@ Bu fonksiyonlar sayesinde bir değeri ihtiyaç duyduğumuz veri tipine dönüşt
 - **API verileri:** API üzerinden String olarak alınan sayısal değerleri matematiksel işlemlerde kullanabilmek için sayısal tiplere dönüştürme.
 - **Kullanıcı girdileri:** Bir metin alanından alınan yaş, adet veya miktar gibi değerleri hesaplamalarda kullanmak için `Int` tipine dönüştürme.
 - **Ölçüm ve hesaplamalar:** Mesafe, ağırlık veya sıcaklık gibi değerleri ihtiyaç duyulan sayısal tipte kullanma.
+- **Metin oluşturma:** Sayısal değerleri veya diğer veri tiplerindeki değerleri metin olarak kullanabilmek için String'e dönüştürme.

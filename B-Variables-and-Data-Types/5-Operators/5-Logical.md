@@ -67,6 +67,23 @@ Mantıksal operatörlerin farklı Boolean değerlerle ürettiği sonuçlar aşa�
 | true | false |
 | false | true |
 
+## Short-Circuit Evaluation (Kısa Devre Değerlendirmesi)
+
+Kotlin'de `&&` ve `||` operatörleri kısa devre değerlendirmesi (Short-Circuit Evaluation) yapar. İlk ifadenin sonucu, işlemin sonucunu belirlemek için yeterliyse ikinci ifade değerlendirilmez.
+
+- `&&` operatöründe ilk ifade `false` ise ikinci ifade değerlendirilmez.
+- `||` operatöründe ilk ifade `true` ise ikinci ifade değerlendirilmez.
+
+```kotlin
+val isLoggedIn = false
+
+if (isLoggedIn && isUserVerified()) {
+    println("Access granted")
+}
+```
+
+Bu örnekte `isLoggedIn` değeri `false` olduğu için `isUserVerified()` çağrılmaz. Çünkü `&&` işleminin sonucunun `false` olacağı zaten bellidir.
+
 ## Karşılaştırma ve Mantıksal Operatörlerin Birlikte Kullanımı
 
 Karşılaştırma operatörleri Boolean sonuç üretir. Bu sonuçlar mantıksal operatörlerle birleştirilerek birden fazla koşul birlikte değerlendirilebilir.

@@ -99,6 +99,34 @@ Burada `age` değişkeninin `null` olma ihtimali vardır. Kotlin, null değer ü
 
 Değişkenin null olmadığından emin olduğumuz durumlarda `!!` operatörünü kullanabiliriz.
 
+## Safe Type Conversion (`toIntOrNull()`)
+
+Kotlin'de String bir değeri sayısal tipe dönüştürürken `toInt()` gibi fonksiyonlar kullanılabilir. Ancak String değer geçerli bir sayı içermiyorsa bu fonksiyonlar `NumberFormatException` hatasına neden olur.
+
+Bu tür durumlarda `toIntOrNull()` fonksiyonu kullanılabilir. Bu fonksiyon, dönüşüm başarılı olursa sayısal değeri, başarısız olursa `null` döndürür.
+
+```kotlin
+val input = "hello"
+val number = input.toIntOrNull()
+
+println(number) // null
+```
+
+Bu örnekte `"hello"` sayısal bir değer olmadığı için dönüşüm gerçekleştirilemez ve `number` değişkenine `null` atanır.
+
+Geçerli bir sayısal değer verildiğinde ise dönüşüm başarılı olur:
+
+```kotlin
+val input = "1080"
+val number = input.toIntOrNull()
+
+println(number) // 1080
+```
+
+**Dikkat:** `toIntOrNull()` fonksiyonunun dönüş tipi `Int?` şeklindedir. Çünkü fonksiyon hem bir `Int` değeri hem de dönüşüm başarısız olduğunda `null` döndürebilir. Bu nedenle elde edilen değer nullable bir değişken gibi değerlendirilmelidir.
+
+Benzer şekilde `toDoubleOrNull()` ve `toLongOrNull()` gibi dönüşüm fonksiyonları da bulunur.
+
 ## Not-null Assertion Operator (`!!`)
 
 `!!` operatörü, nullable bir değişkenin değerinin null olmadığını bildiğimizi Kotlin'e belirtmek için kullanılır.
